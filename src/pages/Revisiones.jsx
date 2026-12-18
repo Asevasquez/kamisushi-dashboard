@@ -41,7 +41,7 @@ const PREGUNTAS = {
   'SC-09': '¿Se realiza el ofrecimiento de adicionales?',
   'SC-10': '¿Tiene respuestas rápidas en WhatsApp Business?',
   'SC-11': '¿Tiene promociones vigentes y actualizadas?',
-  'SC-12': 'Sin listas de difusión masiva — WhatsApp',
+  'SC-12': 'Cuenta con la cuenta de Whatsapp verificado',
   'SC-13': '¿Tiene contactos de clientes guardados correctamente?',
   'SC-14': '¿Existe conocimiento de carta por parte del equipo?',
   'SC-15': '¿Cuentan con equipos operativos?',

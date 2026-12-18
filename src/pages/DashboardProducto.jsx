@@ -15,7 +15,7 @@ import {
 } from '@mui/material';
 import {
   Refresh as RefreshIcon, RestartAlt as RestartAltIcon, Download as DownloadIcon, Visibility as VisibilityIcon,
-  DeleteOutlined as DeleteIcon, ExpandMore as ExpandMoreIcon, Close as CloseIcon,
+  DeleteOutlined as DeleteIcon, PictureAsPdfOutlined as PdfIcon, ExpandMore as ExpandMoreIcon, Close as CloseIcon,
 } from '@mui/icons-material';
 import {
   PieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, LineChart, Line,
@@ -390,6 +390,22 @@ function DetalleDialog({ id, plan, tituloPlan, puedeEliminar, onClose, onElimina
   const [error, setError] = useState('');
   const [tab, setTab] = useState('resumen');
   const [confirmar, setConfirmar] = useState(false);
+  const [pdfCargando, setPdfCargando] = useState(false);
+
+  const descargarPDF = async () => {
+    setPdfCargando(true);
+    try {
+      const res = await api.get(`/auditorias-producto/${id}/pdf`, { responseType: 'blob' });
+      const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `auditoria_producto_${id}.pdf`;
+      a.click();
+      window.URL.revokeObjectURL(url);
+    } catch (e) {
+      setError('No se pudo generar el PDF. Inténtalo de nuevo.');
+    } finally { setPdfCargando(false); }
+  };
 
   useEffect(() => {
     let vivo = true;
@@ -539,6 +555,7 @@ function DetalleDialog({ id, plan, tituloPlan, puedeEliminar, onClose, onElimina
       </DialogContent>
       <DialogActions sx={{ px: 3, py: 2 }}>
         {puedeEliminar && data && <Button color="error" startIcon={<DeleteIcon />} onClick={() => setConfirmar(true)} sx={{ mr: 'auto' }}>Eliminar</Button>}
+        {data && <Button startIcon={pdfCargando ? <CircularProgress size={16} /> : <PdfIcon />} onClick={descargarPDF} disabled={pdfCargando}>PDF</Button>}
         <Button variant="contained" onClick={onClose}>Cerrar</Button>
       </DialogActions>
 
